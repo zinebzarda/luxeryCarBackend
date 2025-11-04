@@ -1,0 +1,25 @@
+package com.rideLuxury.luxuryCars.brandVideo;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+@RestController
+@RequestMapping("/api/brands/{brandId}/videos")
+@RequiredArgsConstructor
+public class BrandVideoController {
+
+    private final BrandVideoService service;
+
+    @PostMapping
+    public BrandVideoDTO addVideoToBrand(
+            @PathVariable Long brandId,
+            @RequestBody BrandVideoDTO dto
+    ) {
+        return service.addVideoToBrand(brandId, dto);
+    }
+
+    @GetMapping
+    public List<BrandVideoDTO> getVideosByBrandId(@PathVariable Long brandId) {
+        return service.getVideosByBrandId(brandId);
+    }
+}
