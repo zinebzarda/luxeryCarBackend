@@ -14,6 +14,7 @@ public class BrandVideoService {
 
     private final BrandRepository brandRepository;
     private final BrandVideoMapper mapper;
+    private final BrandVideoRepository brandVideoRepository;
 
     public BrandVideoDTO addVideoToBrand(Long brandId, BrandVideoDTO dto) {
 
@@ -43,5 +44,12 @@ public class BrandVideoService {
                 .stream()
                 .map(mapper::toDto)
                 .collect(Collectors.toList());
+    }
+
+
+    public BrandVideoDTO getBrandVideo(Long videoId) {
+        BrandVideo video = brandVideoRepository.findById(videoId)
+                .orElseThrow(() -> new RuntimeException("Brand video not found with id: " + videoId));
+        return mapper.toDto(video);
     }
 }

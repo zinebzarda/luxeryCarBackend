@@ -12,6 +12,7 @@ public class CarImageService {
 
     private final CarRepository carRepository; // ✅ add this
     private final CarImageMapper mapper;
+    private final CarImageRepository carImageRepository;
 
     public CarImageDTO addImageToCar(Long carId, CarImageDTO dto) {
 
@@ -37,5 +38,22 @@ public class CarImageService {
                 .stream()
                 .map(mapper::toDto)
                 .toList();
+    }
+
+    public CarImageDTO getImageById(Long imageId) {
+        CarImage image = carImageRepository.findById(imageId)
+                .orElseThrow(() -> new RuntimeException("Car image not found"));
+        return mapper.toDto(image);
+    }
+
+    public CarImageDTO updateImage(Long imageId, CarImageDTO dto) {
+        CarImage existingImage = carImageRepository.findById(imageId)
+                .orElseThrow(() -> new RuntimeException("Car image not found"));
+
+        existingImage.setImageUrl(dto.getImageUrl());
+        existingImage.setAltText(dto.getAltText());
+
+        CarImage updatedImage = carImageRepository.save(existingImage);
+        return mapper.toDto(updatedImage);
     }
 }

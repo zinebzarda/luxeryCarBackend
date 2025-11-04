@@ -1,6 +1,7 @@
 package com.rideLuxury.luxuryCars.color;
 
 import com.rideLuxury.luxuryCars.car.Car;
+import com.rideLuxury.luxuryCars.car.CarDTO;
 import com.rideLuxury.luxuryCars.car.CarRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -33,13 +34,81 @@ public class ColorService {
         return mapper.toDto(savedColor);
     }
 
-    public List<ColorDTO> getColorsByCar(Long carId) {
+    public List<ColorDTO> getColorsByCarId(Long carId) {
         Car car = carRepository.findById(carId)
                 .orElseThrow(() -> new RuntimeException("Car not found"));
 
         return car.getColors()
                 .stream()
                 .map(mapper::toDto)
+                .toList();
+    }
+
+    public List<ColorDTO> getAllColors() {
+        return repository.findAll()
+                .stream()
+                .map(mapper::toDto)
+                .toList();
+    }
+
+    public ColorDTO getColorById(Long colorId) {
+        Color color = repository.findById(colorId)
+                .orElseThrow(() -> new RuntimeException("Color not found"));
+        return mapper.toDto(color);
+    }
+
+    public ColorDTO createColor(ColorDTO dto) {
+        Color color = mapper.toEntity(dto);
+        Color savedColor = repository.save(color);
+        return mapper.toDto(savedColor);
+    }
+
+    public ColorDTO updateColor(Long colorId, ColorDTO dto) {
+        Color existingColor = repository.findById(colorId)
+                .orElseThrow(() -> new RuntimeException("Color not found"));
+
+        existingColor.setName(dto.getName());
+        existingColor.setHexCode(dto.getHexCode());
+
+        Color updatedColor = repository.save(existingColor);
+        return mapper.toDto(updatedColor);
+    }
+
+    public List<ColorDTO> searchColors(String keyword) {
+        return repository.findByNameContainingIgnoreCase(keyword)
+                .stream()
+                .map(mapper::toDto)
+                .toList();
+    }
+
+    // Get all cars for a specific color
+    public List<CarDTO> getCarsByColor(Long colorId) {
+        Color color = repository.findById(colorId)
+                .orElseThrow(() -> new RuntimeException("Color not found"));
+
+        return color.getCars()
+                .stream()
+                .map(car -> {
+                    CarDTO carDTO = new CarDTO();
+                    carDTO.setId(car.getId());
+                    carDTO.setName(car.getName());
+                    carDTO.setType(car.getType());
+                    carDTO.setPower(car.getPower());
+                    carDTO.setMaxSpeed(car.getMaxSpeed());
+                    carDTO.setAcceleration(car.getAcceleration());
+                    carDTO.setTransmission(car.getTransmission());
+                    carDTO.setDoors(car.getDoors());
+                    carDTO.setPassengers(car.getPassengers());
+                    carDTO.setLuggage(car.getLuggage());
+                    carDTO.setAirCondition(car.isAirCondition());
+                    carDTO.setMinAge(car.getMinAge());
+                    carDTO.setMainImage(car.getMainImage());
+                    carDTO.setDescription(car.getDescription());
+                    if (car.getBrand() != null) {
+                        carDTO.setBrandId(car.getBrand().getId());
+                    }
+                    return carDTO;
+                })
                 .toList();
     }
 }

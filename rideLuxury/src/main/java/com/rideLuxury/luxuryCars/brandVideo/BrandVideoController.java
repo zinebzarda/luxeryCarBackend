@@ -18,8 +18,14 @@ public class BrandVideoController {
         return service.addVideoToBrand(brandId, dto);
     }
 
-    @GetMapping
+    @GetMapping()
     public List<BrandVideoDTO> getVideosByBrandId(@PathVariable Long brandId) {
         return service.getVideosByBrandId(brandId);
     }
+
+    @GetMapping("/{videoId}")
+    public BrandVideoDTO getBrandVideo(@PathVariable Long videoId) {
+        return service.getBrandVideo(videoId);
+    }
+
 }

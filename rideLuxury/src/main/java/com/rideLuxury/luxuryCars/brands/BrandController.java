@@ -11,12 +11,12 @@ public class BrandController {
 
     private final BrandService service;
 
-    @PostMapping
+    @PostMapping("/add")
     public BrandDTO add(@RequestBody BrandDTO dto) {
         return service.add(dto);
     }
 
-    @GetMapping
+    @GetMapping()
     public List<BrandDTO> getAll() {
         return service.getAll();
     }

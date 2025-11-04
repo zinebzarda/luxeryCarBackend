@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/rideLuxury.iml" filepath="$PROJECT_DIR$/.idea/rideLuxury.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/luxury-cars-backend.iml" filepath="$PROJECT_DIR$/.idea/luxury-cars-backend.iml" />
+      <module fileurl="file://$PROJECT_DIR$/rideLuxury/rideLuxury.iml" filepath="$PROJECT_DIR$/rideLuxury/rideLuxury.iml" />
     </modules>
   </component>
 </project>

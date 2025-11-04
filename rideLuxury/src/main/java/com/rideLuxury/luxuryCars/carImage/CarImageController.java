@@ -22,4 +22,15 @@ public class CarImageController {
     public List<CarImageDTO> getImagesByCar(@PathVariable Long carId) {
         return service.getImagesByCar(carId);
     }
+
+
+    @GetMapping("/{imageId}")
+    public CarImageDTO getImageById(@PathVariable Long imageId) {
+        return service.getImageById(imageId);
+    }
+
+    @PutMapping("/update/{imageId}")
+    public CarImageDTO updateImage(@PathVariable Long imageId, @RequestBody CarImageDTO dto) {
+        return service.updateImage(imageId, dto);
+    }
 }
