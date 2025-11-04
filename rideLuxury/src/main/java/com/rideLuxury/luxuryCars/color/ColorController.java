@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/cars")
+@RequestMapping("/api/cars/{carId}/colors")
 @RequiredArgsConstructor
 public class ColorController {
 

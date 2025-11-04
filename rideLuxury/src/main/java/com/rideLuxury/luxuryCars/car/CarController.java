@@ -14,7 +14,14 @@ public class CarController {
     public CarDTO add(@RequestBody CarDTO dto) {
         return service.add(dto);
     }
-
+    // ✅ Assign existing color to a car
+    @PostMapping("/addColorToCar/{carId}/colors/{colorId}")
+    public CarDTO addColorToCar(
+            @PathVariable Long carId,
+            @PathVariable Long colorId
+    ) {
+        return service.addColorToCar(carId, colorId);
+    }
     @GetMapping
     public List<CarDTO> getAll() {
         return service.getAll();
@@ -25,12 +32,5 @@ public class CarController {
         return service.getById(id);
     }
 
-    // ✅ Assign existing color to a car
-    @PostMapping("/addColorToCar/{carId}/colors/{colorId}")
-    public CarDTO addColorToCar(
-            @PathVariable Long carId,
-            @PathVariable Long colorId
-    ) {
-        return service.addColorToCar(carId, colorId);
-    }
+
 }
