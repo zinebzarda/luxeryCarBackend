@@ -34,6 +34,8 @@ public class Car {
     private boolean airCondition;
     private int minAge;
     private String mainImage;
+
+    @Column(length = 2000)
     private String description;
 
     // ✅ Unidirectionnelle : Car → CarImage
