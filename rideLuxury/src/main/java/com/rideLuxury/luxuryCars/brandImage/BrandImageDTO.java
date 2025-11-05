@@ -9,4 +9,5 @@ public class BrandImageDTO {
     private Long id;
     private String imageUrl;
     private String altText;
+    private Long brandId;
 }

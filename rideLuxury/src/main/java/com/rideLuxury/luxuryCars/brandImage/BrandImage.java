@@ -18,4 +18,6 @@ public class BrandImage {
 
     private String imageUrl;
     private String altText;
+    @Column(name = "brand_id")
+    private Long brandId;
 }

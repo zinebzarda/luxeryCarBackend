@@ -11,6 +11,7 @@ public class BrandImageMapper {
         image.setId(dto.getId());
         image.setImageUrl(dto.getImageUrl());
         image.setAltText(dto.getAltText());
+        image.setBrandId(dto.getBrandId());
         return image;
     }
 
@@ -20,6 +21,7 @@ public class BrandImageMapper {
         dto.setId(entity.getId());
         dto.setImageUrl(entity.getImageUrl());
         dto.setAltText(entity.getAltText());
+        dto.setBrandId(entity.getBrandId());
         return dto;
     }
 }
