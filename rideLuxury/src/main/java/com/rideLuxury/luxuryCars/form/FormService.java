@@ -1,0 +1,117 @@
+package com.rideLuxury.luxuryCars.form;
+
+import com.lowagie.text.*;
+import com.lowagie.text.pdf.PdfWriter;
+import com.rideLuxury.luxuryCars.car.Car;
+import com.rideLuxury.luxuryCars.car.CarRepository;
+import jakarta.annotation.PostConstruct;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
+import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.stereotype.Service;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class FormService {
+
+    private final FormRepository repository;
+    private final FormMapper mapper;
+    private final CarRepository carRepository;
+
+    @Autowired
+    private JavaMailSender mailSender;
+
+    // ✅ Crée le formulaire en associant la voiture par ID
+    public FormDTO createFormWithCar(Long carId, FormDTO dto) throws IOException {
+        Car car = carRepository.findById(carId)
+                .orElseThrow(() -> new RuntimeException("Car not found with ID: " + carId));
+
+        // On associe automatiquement le modèle du véhicule sélectionné
+        dto.setCarModel(car.getName());
+
+        Form saved = repository.save(mapper.toEntity(dto));
+
+        try {
+            byte[] pdfBytes = generatePdf(saved);
+            sendAdminEmailWithPdf(saved, pdfBytes);
+            sendClientConfirmationEmail(saved);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return mapper.toDto(saved);
+    }
+
+    public List<FormDTO> getAll() {
+        return repository.findAll().stream()
+                .map(mapper::toDto)
+                .toList();
+    }
+
+    // ✅ Génération du PDF avec OpenPDF
+    private byte[] generatePdf(Form form) throws DocumentException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        Document document = new Document(PageSize.A4);
+        PdfWriter.getInstance(document, out);
+
+        document.open();
+
+        Font titleFont = new Font(Font.HELVETICA, 18, Font.BOLD);
+        Font textFont = new Font(Font.HELVETICA, 12);
+
+        document.add(new Paragraph("🚗 Ride Luxury - Booking Request", titleFont));
+        document.add(new Paragraph(" "));
+        document.add(new Paragraph("Car Model: " + form.getCarModel(), textFont));
+        document.add(new Paragraph("Car Color: " + form.getCarColor(), textFont));
+        document.add(new Paragraph("Start Date: " + form.getStartDate().format(DateTimeFormatter.ISO_DATE), textFont));
+        document.add(new Paragraph("End Date: " + form.getEndDate().format(DateTimeFormatter.ISO_DATE), textFont));
+        document.add(new Paragraph(" "));
+        document.add(new Paragraph("Name: " + form.getName(), textFont));
+        document.add(new Paragraph("Country: " + form.getCountry(), textFont));
+        document.add(new Paragraph("Phone: " + form.getPhone(), textFont));
+        document.add(new Paragraph("Email: " + form.getEmail(), textFont));
+        document.add(new Paragraph(" "));
+        document.add(new Paragraph("Message:", textFont));
+        document.add(new Paragraph(form.getMessage(), textFont));
+        document.close();
+
+        return out.toByteArray();
+    }
+
+    // ✅ Email admin avec PDF attaché
+    private void sendAdminEmailWithPdf(Form form, byte[] pdfBytes) throws MessagingException {
+        MimeMessage message = mailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(message, true);
+
+        helper.setTo("zinebzarda1@gmail.com"); // 👉 à modifier selon ton adresse admin
+        helper.setSubject("🆕 New Booking Request - " + form.getName());
+        helper.setText("A new booking has been made for car model: " + form.getCarModel() + ".\n\nSee attached PDF.");
+
+        helper.addAttachment("Booking-" + form.getId() + ".pdf", new ByteArrayResource(pdfBytes));
+        mailSender.send(message);
+    }
+
+    // ✅ Email client confirmation
+    private void sendClientConfirmationEmail(Form form) throws MessagingException {
+        MimeMessage message = mailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(message);
+
+        helper.setTo(form.getEmail());
+        helper.setSubject("✅ Ride Luxury - Booking Confirmation");
+        helper.setText("Dear " + form.getName() + ",\n\n" +
+                "Your booking request for the car model " + form.getCarModel() + " has been successfully received.\n" +
+                "We will contact you shortly to confirm the details.\n\n" +
+                "Best regards,\nRide Luxury Team");
+
+        mailSender.send(message);
+    }
+}
