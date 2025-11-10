@@ -76,7 +76,7 @@ public class FormService {
         // === Background noir ===
         PdfContentByte canvas = writer.getDirectContentUnder();
         Rectangle rect = new Rectangle(document.getPageSize());
-        rect.setBackgroundColor(new Color(34, 34, 34));
+        rect.setBackgroundColor(Color.BLACK);
         canvas.rectangle(rect);
 
         // === Logo ===

@@ -1,5 +1,7 @@
 package com.rideLuxury.luxuryCars.car;
 
+import com.rideLuxury.luxuryCars.bgImage.BgImageDTO;
+import com.rideLuxury.luxuryCars.bgImage.BgImageRepository;
 import com.rideLuxury.luxuryCars.brands.Brand;
 import com.rideLuxury.luxuryCars.brands.BrandRepository;
 import com.rideLuxury.luxuryCars.color.Color;
@@ -17,6 +19,7 @@ public class CarService {
     private final BrandRepository brandRepository;
     private final ColorRepository colorRepository;
     private final CarMapper carMapper;
+    private BgImageRepository bgImageRepository;
 
     public CarDTO add(CarDTO dto) {
         Brand brand = brandRepository.findById(dto.getBrandId())
@@ -180,4 +183,16 @@ public class CarService {
                 .map(carMapper::toDto)
                 .toList();
     }
+
+
+    /////////////////////////////////////////////////////////////
+
+    public List<BgImageDTO> getBgImagesForCar(Long carId) {
+        return bgImageRepository.findByCarId(carId)
+                .stream()
+                .map(bg -> new BgImageDTO(bg.getId(), bg.getImageUrl(), carId, bg.getColor().getId()))
+                .toList();
+    }
+
+
 }
