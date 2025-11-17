@@ -24,10 +24,9 @@ public class BrandVideoService {
         BrandVideo video = mapper.toEntity(dto);
         brand.getVideos().add(video);
 
-        // Sauvegarde le brand (avec cascade persist sur video)
+
         Brand savedBrand = brandRepository.save(brand);
 
-        // 🔥 Récupérer la dernière vidéo insérée (celle avec l'ID généré)
         BrandVideo savedVideo = savedBrand.getVideos()
                 .stream()
                 .reduce((first, second) -> second) // prend le dernier élément

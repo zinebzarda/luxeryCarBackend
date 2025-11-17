@@ -14,10 +14,10 @@ public class ContactController {
     @PostMapping("/send")
     public String sendContact(@RequestBody ContactDTO contactDTO) {
         try {
-            // 1️⃣ Traiter la logique de sauvegarde + envoi
+            // Traiter la logique de sauvegarde + envoi
             contactService.processContact(contactDTO);
 
-            // 2️⃣ Construire le même message de confirmation pour la réponse
+            //  Construire le même message de confirmation pour la réponse
             String confirmationMessage = "Dear " + contactDTO.getName() + ",\n\n" +
                     "Thank you for contacting RideLuxury.\n" +
                     "We have received your message and will get back to you shortly.\n\n" +
@@ -27,7 +27,7 @@ public class ContactController {
 
         } catch (Exception e) {
             e.printStackTrace();
-            return "❌ Failed to send email: " + e.getMessage();
+            return " Failed to send email: " + e.getMessage();
         }
     }
 }

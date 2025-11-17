@@ -21,7 +21,7 @@ public class Color {
     private String name;
     private String hexCode;
 
-    // 🔁 Bidirectionnelle : Color ↔ Car
+    //Bidirectionnelle : Color ↔ Car
     @ManyToMany(mappedBy = "colors")
     private List<Car> cars = new ArrayList<>();
 }

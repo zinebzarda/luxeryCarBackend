@@ -26,13 +26,13 @@ public class ColorService {
 
         Color color = mapper.toEntity(dto);
 
-        // ✅ Save color first
+        //Save color first
         Color savedColor = repository.save(color);
 
-        // ✅ Link color to car
+        //Link color to car
         car.getColors().add(savedColor);
 
-        // ✅ Save car to update many-to-many table
+        //Save car to update many-to-many table
         carRepository.save(car);
 
         return mapper.toDto(savedColor);

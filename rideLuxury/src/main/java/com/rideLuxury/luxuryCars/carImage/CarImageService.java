@@ -10,7 +10,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class CarImageService {
 
-    private final CarRepository carRepository; // ✅ add this
+    private final CarRepository carRepository; // add this
     private final CarImageMapper mapper;
     private final CarImageRepository carImageRepository;
 
@@ -21,10 +21,10 @@ public class CarImageService {
 
         CarImage image = mapper.toEntity(dto);
 
-        // ✅ attach image to car
+        // attach image to car
         car.getImages().add(image);
 
-        // ✅ saving car cascades images
+        // saving car cascades images
         carRepository.save(car);
 
         return mapper.toDto(image);

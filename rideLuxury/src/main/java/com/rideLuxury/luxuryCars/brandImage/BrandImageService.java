@@ -10,7 +10,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class BrandImageService {
 
-    private final BrandRepository brandRepository; // ✅ inject BrandRepository
+    private final BrandRepository brandRepository;
     private final BrandImageMapper mapper;
     private final BrandImageRepository brandImageRepository;
 

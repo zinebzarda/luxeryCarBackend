@@ -23,7 +23,7 @@ public class BrandService {
                 .toList();
     }
 
-    // ✅ Méthode simple de recherche
+    //  Méthode simple de recherche
     public List<BrandDTO> search(String keyword) {
         return brandRepository.findByNameContainingIgnoreCase(keyword)
                 .stream()

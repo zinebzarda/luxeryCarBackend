@@ -34,7 +34,7 @@ public class FormService {
     @Autowired
     private JavaMailSender mailSender;
 
-    // ✅ Crée le formulaire avec la voiture
+    //Crée le formulaire avec la voiture
     public FormDTO createFormWithCar(Long carId, FormDTO dto) throws IOException {
         Car car = carRepository.findById(carId)
                 .orElseThrow(() -> new RuntimeException("Car not found with ID: " + carId));
@@ -123,7 +123,7 @@ public class FormService {
         MimeMessageHelper helper = new MimeMessageHelper(message, true);
 
         helper.setTo("zinebzarda1@gmail.com"); // ton email admin
-        helper.setSubject("🆕 New Booking Request - " + form.getName());
+        helper.setSubject(" New Booking Request - " + form.getName());
         helper.setText("A new booking has been made for car model: " + form.getCarModel() + ".\n\nSee attached PDF.");
         helper.addAttachment("Booking-" + form.getId() + ".pdf", new ByteArrayResource(pdfBytes));
 
@@ -136,7 +136,7 @@ public class FormService {
         MimeMessageHelper helper = new MimeMessageHelper(message);
 
         helper.setTo(form.getEmail());
-        helper.setSubject("✅ Ride Luxury - Booking Confirmation");
+        helper.setSubject(" Ride Luxury - Booking Confirmation");
         helper.setText("Dear " + form.getName() + ",\n\n" +
                 "Your booking request for the car model " + form.getCarModel() + " has been successfully received.\n" +
                 "We will contact you shortly to confirm the details.\n\n" +

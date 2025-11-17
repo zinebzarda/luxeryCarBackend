@@ -38,12 +38,12 @@ public class Car {
     @Column(length = 2000)
     private String description;
 
-    // ✅ Unidirectionnelle : Car → CarImage
+    //Unidirectionnelle : Car → CarImage
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "car_id")
     private List<CarImage> images = new ArrayList<>();
 
-    // 🔁 Bidirectionnelle : Car ↔ Color
+    //Bidirectionnelle : Car ↔ Color
     @ManyToMany
     @JoinTable(
             name = "car_color",
@@ -53,7 +53,7 @@ public class Car {
     private List<Color> colors = new ArrayList<>();
 
 
-    // 🔁 Bidirectionnelle avec Brand
+    //Bidirectionnelle avec Brand
     @ManyToOne
     @JoinColumn(name = "brand_id")
     private Brand brand;

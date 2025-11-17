@@ -14,7 +14,7 @@ public class FormController {
 
     private final FormService service;
 
-    // ✅ Créer un formulaire et l’associer à une voiture (carId dans le path)
+    // Créer un formulaire et l’associer à une voiture (carId dans le path)
     @PostMapping("/create/{carId}")
     public FormDTO createFormWithCar(
             @PathVariable Long carId,
@@ -23,7 +23,7 @@ public class FormController {
         return service.createFormWithCar(carId, dto);
     }
 
-    // ✅ Récupérer tous les formulaires
+    // Récupérer tous les formulaires
     @GetMapping
     public List<FormDTO> getAll() {
         return service.getAll();

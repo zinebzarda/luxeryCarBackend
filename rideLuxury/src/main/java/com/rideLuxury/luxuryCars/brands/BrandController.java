@@ -12,7 +12,6 @@ public class BrandController {
 
     private final BrandService service;
 
-//    ✅
     @PostMapping("/add")
     public BrandDTO add(@RequestBody BrandDTO dto) {
         return service.add(dto);

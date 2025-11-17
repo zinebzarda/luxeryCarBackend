@@ -16,25 +16,25 @@ public class CorsConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
-        // 🔹 Spécifie les origines autorisées (React, Ngrok, etc.)
+        //  Spécifie les origines autorisées (React, Ngrok, etc.)
         configuration.setAllowedOrigins(List.of(
                 "http://localhost:5173/" // ton app React locale
 //                "https://c37d-105-74-65-13.ngrok-free.app" // ton URL publique ngrok
         ));
 
-        // 🔹 Méthodes HTTP autorisées
+        //  Méthodes HTTP autorisées
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
 
-        // 🔹 Autoriser tous les headers
+        //  Autoriser tous les headers
         configuration.setAllowedHeaders(List.of("*"));
 
-        // 🔹 Exposer certains headers au frontend
+        //  Exposer certains headers au frontend
         configuration.setExposedHeaders(List.of("Authorization", "Content-Type"));
 
-        // 🔹 Autoriser les cookies / credentials
+        //  Autoriser les cookies / credentials
         configuration.setAllowCredentials(true);
 
-        // 🔹 Appliquer la configuration à toutes les routes
+        //  Appliquer la configuration à toutes les routes
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
 

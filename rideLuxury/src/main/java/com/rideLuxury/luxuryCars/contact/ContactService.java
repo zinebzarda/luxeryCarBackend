@@ -31,14 +31,14 @@ public class ContactService {
 
     private void sendContactEmails(Contact contact) {
         try {
-            // 1️⃣ Email à l’administrateur
+            //Email à l’administrateur
             SimpleMailMessage adminMsg = new SimpleMailMessage();
             adminMsg.setTo(adminEmail);
             adminMsg.setSubject("New Contact Message - " + contact.getName());
             adminMsg.setText(buildAdminMessage(contact));
             mailSender.send(adminMsg);
 
-            // 2️⃣ Email de confirmation au client
+            //Email de confirmation au client
             SimpleMailMessage customerMsg = new SimpleMailMessage();
             customerMsg.setTo(contact.getEmail());
             customerMsg.setSubject("Thank you for contacting " + luxuryName);
@@ -46,7 +46,7 @@ public class ContactService {
             mailSender.send(customerMsg);
 
         } catch (Exception e) {
-            System.err.println("❌ Email sending failed: " + e.getMessage());
+            System.err.println(" Email sending failed: " + e.getMessage());
         }
     }
 
