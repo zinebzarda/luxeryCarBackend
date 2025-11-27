@@ -11,8 +11,6 @@ import java.util.stream.Collectors;
 public class CarMapper {
 
     public Car toEntity(CarDTO dto, Brand brand, List<Color> colors) {
-        if (dto == null) return null;
-
         Car car = new Car();
         car.setId(dto.getId());
         car.setName(dto.getName());
@@ -28,16 +26,13 @@ public class CarMapper {
         car.setMinAge(dto.getMinAge());
         car.setMainImage(dto.getMainImage());
         car.setDescription(dto.getDescription());
+        car.setThreeDModelUrl(dto.getThreeDModelUrl()); // NEW !!!
         car.setBrand(brand);
-        if (colors != null) {
-            car.setColors(colors);
-        }
+        car.setColors(colors);
         return car;
     }
 
     public CarDTO toDto(Car entity) {
-        if (entity == null) return null;
-
         CarDTO dto = new CarDTO();
         dto.setId(entity.getId());
         dto.setName(entity.getName());
@@ -53,9 +48,8 @@ public class CarMapper {
         dto.setMinAge(entity.getMinAge());
         dto.setMainImage(entity.getMainImage());
         dto.setDescription(entity.getDescription());
-        if (entity.getBrand() != null) {
-            dto.setBrandId(entity.getBrand().getId());
-        }
+        dto.setBrandId(entity.getBrand().getId());
+        dto.setThreeDModelUrl(entity.getThreeDModelUrl()); // NEW !!!
         return dto;
     }
 }

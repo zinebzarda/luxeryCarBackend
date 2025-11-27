@@ -34,6 +34,7 @@ public class Car {
     private boolean airCondition;
     private int minAge;
     private String mainImage;
+    private String threeDModelUrl;
 
     @Column(length = 2000)
     private String description;

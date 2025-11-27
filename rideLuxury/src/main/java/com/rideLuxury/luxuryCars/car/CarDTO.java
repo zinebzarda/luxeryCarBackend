@@ -20,6 +20,7 @@ public class CarDTO {
     private boolean airCondition;
     private int minAge;
     private String mainImage;
+    private String threeDModelUrl;
     private String description;
     private Long brandId;
 }

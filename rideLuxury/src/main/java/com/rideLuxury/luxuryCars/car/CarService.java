@@ -109,7 +109,6 @@ public class CarService {
         Brand brand = brandRepository.findById(dto.getBrandId())
                 .orElseThrow(() -> new RuntimeException("Brand not found"));
 
-        // Update fields
         existingCar.setName(dto.getName());
         existingCar.setType(dto.getType());
         existingCar.setPower(dto.getPower());
@@ -125,9 +124,12 @@ public class CarService {
         existingCar.setDescription(dto.getDescription());
         existingCar.setBrand(brand);
 
+        existingCar.setThreeDModelUrl(dto.getThreeDModelUrl()); // NEW !
+
         Car updatedCar = carRepository.save(existingCar);
         return carMapper.toDto(updatedCar);
     }
+
 
 
 
