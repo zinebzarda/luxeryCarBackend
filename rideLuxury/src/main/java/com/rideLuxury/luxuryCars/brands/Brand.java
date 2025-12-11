@@ -27,6 +27,7 @@ public class Brand {
 
     private String logo;
     private String coverImage;
+    private String secondVideo;
 
     //  Unidirectionnelle : Brand → BrandVideo
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)

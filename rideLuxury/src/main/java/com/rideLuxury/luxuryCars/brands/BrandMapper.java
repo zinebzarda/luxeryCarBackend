@@ -14,6 +14,7 @@ public class BrandMapper {
         brand.setDescription(dto.getDescription());
         brand.setLogo(dto.getLogo());
         brand.setCoverImage(dto.getCoverImage());
+        brand.setSecondVideo(dto.getSecondVideo());
         return brand;
     }
 
@@ -25,6 +26,7 @@ public class BrandMapper {
         dto.setDescription(entity.getDescription());
         dto.setLogo(entity.getLogo());
         dto.setCoverImage(entity.getCoverImage());
+        dto.setSecondVideo(entity.getSecondVideo());
         return dto;
     }
 }

@@ -12,4 +12,5 @@ public class BrandDTO {
     private String description;
     private String logo;
     private String coverImage;
+    private String secondVideo;
 }
