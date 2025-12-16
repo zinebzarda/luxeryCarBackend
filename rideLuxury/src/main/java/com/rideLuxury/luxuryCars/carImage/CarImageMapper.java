@@ -5,21 +5,28 @@ import org.springframework.stereotype.Component;
 @Component
 public class CarImageMapper {
 
-    public CarImage toEntity(CarImageDTO dto) {
-        if (dto == null) return null;
-        CarImage img = new CarImage();
-        img.setId(dto.getId());
-        img.setImageUrl(dto.getImageUrl());
-        img.setAltText(dto.getAltText());
-        return img;
+    public CarImageDTO toDTO(CarImage carImage) {
+        if (carImage == null) {
+            return null;
+        }
+
+        return CarImageDTO.builder()
+                .id(carImage.getId())
+                .imageUrl(carImage.getImageUrl())
+                .altText(carImage.getAltText())
+                .colorId(carImage.getColor() != null ? carImage.getColor().getId() : null)
+                .build();
     }
 
-    public CarImageDTO toDto(CarImage entity) {
-        if (entity == null) return null;
-        CarImageDTO dto = new CarImageDTO();
-        dto.setId(entity.getId());
-        dto.setImageUrl(entity.getImageUrl());
-        dto.setAltText(entity.getAltText());
-        return dto;
+    public CarImage toEntity(CarImageDTO dto) {
+        if (dto == null) {
+            return null;
+        }
+
+        return CarImage.builder()
+                .id(dto.getId())
+                .imageUrl(dto.getImageUrl())
+                .altText(dto.getAltText())
+                .build();
     }
 }

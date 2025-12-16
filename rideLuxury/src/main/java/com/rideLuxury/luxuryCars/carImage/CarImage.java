@@ -1,6 +1,7 @@
 package com.rideLuxury.luxuryCars.carImage;
 
 
+import com.rideLuxury.luxuryCars.color.Color;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -18,4 +19,10 @@ public class CarImage {
 
     private String imageUrl;
     private String altText;
+
+    // NOUVEAU: Relation avec Color (optionnelle)
+    @ManyToOne
+    @JoinColumn(name = "color_id")
+    private Color color;
+
 }
